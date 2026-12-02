@@ -4302,6 +4302,28 @@
     }
 
   </style>
+<style>
+.ff-sim-result{border:1px solid #ddd;border-radius:12px;padding:18px;margin-top:12px;background:#fafafa;text-align:center;color:#222}
+.ff-sim-heading{font-size:20px;font-weight:700;margin-bottom:6px}.ff-sim-date{font-size:14px;color:#555;margin:8px 0}
+.ff-sim-grid{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:12px;margin:14px 0}
+.ff-sim-person{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:145px;flex:0 1 220px;padding:15px 10px;border:1px solid #ddd;border-radius:10px;background:#fff;font-size:13px}
+.ff-sim-person>strong{font-size:18px}.ff-sim-medal{font-size:17px;font-weight:700}.ff-sim-rank-1{border-color:#c9a13b;background:#fffaf0}.ff-sim-rank-2{border-color:#a8adb5}.ff-sim-rank-3{border-color:#b88155}
+@media(max-width:600px){.ff-sim-result{padding:10px}.ff-sim-grid{gap:6px}.ff-sim-person{min-width:90px;flex:1 1 90px;padding:8px 4px;font-size:11px}.ff-sim-person>strong{font-size:14px}.ff-sim-person .avatar-lg{width:48px;height:48px}.ff-sim-medal{font-size:13px}}
+
+.ff-sim-stop-layout{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin:12px auto;max-width:950px}
+.ff-sim-stop-layout .ff-sim-grid{flex:0 1 240px;margin:0}
+.ff-sim-news{flex:1 1 300px;min-width:0;text-align:left;background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;line-height:1.5;overflow-wrap:anywhere}
+.ff-sim-news h4{margin:0 0 8px;font-size:17px}.ff-sim-news p{margin:8px 0;font-size:14px}.ff-sim-news small{color:#555}.ff-sim-news a{color:#245e91}
+@media(max-width:600px){.ff-sim-stop-layout{flex-direction:column;align-items:stretch;gap:10px}.ff-sim-stop-layout .ff-sim-grid,.ff-sim-news{flex:0 1 auto}.ff-sim-news{padding:12px}}
+</style>
+
+<style>
+body.ff-meeting > :not(#ffMeeting):not(script):not(#ffAccessGate){display:none!important}
+#ffMeeting[hidden]{display:none!important} #ffMeeting{max-width:1450px;margin:auto;padding:20px;min-height:85vh;box-sizing:border-box;color:var(--text-color,inherit)}
+#ffMeeting .am-nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px} #ffMeeting button{cursor:pointer;border:1px solid #9ca3af;border-radius:9px;padding:10px 16px;font:inherit;background:transparent;color:inherit} #ffMeeting button:disabled{opacity:.35;cursor:default} #ffMeeting .am-count{margin-right:auto;font-size:13px;opacity:.7}
+#ffMeeting .am-cover{background:linear-gradient(135deg,#101d32,#263c50);color:#fff;border-radius:24px;text-align:center;padding:clamp(35px,8vw,100px) 20px;overflow:hidden} .am-cover img{width:100px;border-radius:18px} .am-cover h1{font-size:clamp(35px,7vw,85px);margin:18px 0;color:white} .am-cover p{font-size:clamp(18px,3vw,30px);color:#d8e1eb} .am-cover button{background:#e8c879!important;color:#172131!important;font-weight:bold!important}
+#ffMeeting h2{font-size:clamp(24px,4vw,48px);margin:12px 0 8px} .am-sub{opacity:.75;margin-bottom:24px} .am-axis{position:relative;min-width:680px;height:370px;margin:12px 65px 20px} .am-axis-line{position:absolute;left:0;right:0;bottom:40px;border-top:2px solid #94a3b8} .am-tick{position:absolute;bottom:8px;transform:translateX(-50%);font-size:13px;white-space:nowrap} .am-pin{position:absolute;transform:translateX(-50%);text-align:center;width:108px;z-index:2} .am-pin .avatar{margin:auto;display:flex;width:48px;height:48px} .am-pin strong,.am-pin span.am-value{display:block;font-size:14px;white-space:nowrap} .am-stem{position:absolute;width:1px;background:#94a3b8;opacity:.65;bottom:40px} .am-scroll{overflow-x:auto} .am-table{width:100%;border-collapse:collapse;min-width:850px;font-size:clamp(12px,1.4vw,19px)} .am-table th,.am-table td{text-align:center;padding:14px 8px;border-bottom:1px solid #94a3b844} .am-table th:first-child{text-align:left} .am-bull{background:#16803c26;color:#16803c;font-weight:bold} .am-bear{background:#dc262626;color:#dc2626;font-weight:bold} .am-flat{background:#94a3b822} .am-sim .theme-trend-period,.am-sim .filter-block,.am-sim > h3,.am-sim > p.muted{display:none!important} .am-sim .chart-wrap{height:clamp(300px,48vh,580px)!important} .am-sim #themeTrendDramaLabel{display:none!important} .am-sim .ff-section-top-btn{display:none!important}
+</style>
 </head>
 
 <body class="ff-auth-locked">
@@ -4310,7 +4332,7 @@
     <div class="ff-access-card">
       <img class="ff-access-logo" src="assets/logo.jpg" alt="Fiasco Finance">
       <h1>🏆 FF Championship</h1>
-      <p>Privat konkurranseside. Skriv inn adgangskoden for å åpne dashboardet.</p>
+      <p><strong>FF2026 er nå lukket.</strong><br>Resultatene presenteres tidlig i 2027.</p>
 
       <form id="ffAccessForm">
         <input
@@ -4439,6 +4461,7 @@
     </div>
 
     <div class="header-actions">
+<button type="button" id="ffMeetingOpen" class="theme-toggle" style="width:auto;padding:8px 14px" onclick="ffMeetingStart()">🎬 Årsmøte</button>
       <div class="season-select-wrap">
         <span class="season-select-label">Sesong</span>
         <select id="seasonSelect" class="season-select" aria-label="Velg FF-sesong"></select>
@@ -4486,6 +4509,7 @@
   <div id="participantSection"></div>
   <div id="historicalSection"></div>
   <div id="controlSection"></div>
+<section id="ffMeeting" hidden><div class="am-nav"><button onclick="ffMeetingGo(-1)" id="amPrev">← Forrige</button><button onclick="ffMeetingGo(1)" id="amNext">Neste →</button><span class="am-count" id="amCount"></span><button onclick="ffMeetingFull()">⛶ Fullskjerm</button><button onclick="ffMeetingExit()">Avslutt ×</button></div><div id="amContent"></div></section>
 
 
 <script>
@@ -8915,7 +8939,7 @@ function updateThemeTrendPlaybackFrame() {
 
   const points =
     themeHistoryPoints(
-      themeRow
+      themeRow, themeTrendHistoryRows()
     );
 
   const visibleCount =
@@ -8962,6 +8986,43 @@ function updateThemeTrendPlaybackFrame() {
 }
 
 
+// v3.12: automatic turning points, expressed as visible point counts.
+function dramaticThemeStops(points) {
+  const n = points.length;
+  const valid = points.map((p,i)=>({i,v:p.change})).filter(p=>Number.isFinite(p.v));
+  if (valid.length < 3) return [];
+  const range = Math.max(...valid.map(p=>p.v))-Math.min(...valid.map(p=>p.v));
+  if (!(range > 0)) return [];
+  const threshold = range * 0.20;
+  const candidates = [];
+  // Directional-change detector: confirm each extreme only after a meaningful reversal.
+  let high=valid[0], low=valid[0], direction=0;
+  for (const p of valid.slice(1)) {
+    if (direction===0) {
+      if(p.v>high.v) high=p;
+      if(p.v<low.v) low=p;
+      if(p.v-low.v>=threshold) { direction=1; high=p; }
+      else if(high.v-p.v>=threshold) { direction=-1; low=p; }
+    } else if(direction===1) {
+      if(p.v>=high.v) high=p;
+      else if(high.v-p.v>=threshold) { candidates.push({i:high.i, score:high.v-low.v}); direction=-1; low=p; }
+    } else {
+      if(p.v<=low.v) low=p;
+      else if(p.v-low.v>=threshold) { candidates.push({i:low.i, score:high.v-low.v}); direction=1; high=p; }
+    }
+  }
+  // Include interior extremes even when the final reversal has not reached the threshold.
+  for (const best of [valid.reduce((a,b)=>b.v>a.v?b:a),valid.reduce((a,b)=>b.v<a.v?b:a)]) {
+    if(best.i>0 && best.i<n-1) candidates.push({i:best.i,score:range+threshold});
+  }
+  const chosen=[];
+  for(const c of candidates.sort((a,b)=>b.score-a.score||a.i-b.i)) {
+    if(c.i<1||c.i>=n-1||chosen.some(i=>Math.abs(i-c.i)<4)) continue;
+    chosen.push(c.i); if(chosen.length===4) break;
+  }
+  return chosen.sort((a,b)=>a-b).map(i=>i+1);
+}
+
 function startThemeTrendAnimation(
   restart = false
 ) {
@@ -8980,22 +9041,27 @@ function startThemeTrendAnimation(
   }
 
   stopThemeTrendAnimation();
+  const rows = themeTrendHistoryRows();
+  if (!rows || !rows.length) return;
+  const dramatic = themeTrendSimulationMode && document.getElementById("themeTrendDrama")?.checked;
+  const stops = dramatic ? dramaticThemeStops(themeHistoryPoints(themes[0], rows)) : [];
+
 
   if (
     restart ||
     !themeTrendVisiblePoints ||
     themeTrendVisiblePoints >=
-      currentHistoryRows.length
+      rows.length
   ) {
 
     themeTrendVisiblePoints =
       1;
   }
 
-  themeTrendIsPlaying =
-    true;
+  themeTrendIsPlaying = rows.length > 1;
 
   renderThemeTrendChart();
+  if (!themeTrendIsPlaying) return;
 
 
   themeTrendTimer =
@@ -9007,12 +9073,14 @@ function startThemeTrendAnimation(
 
         if (
           themeTrendVisiblePoints >=
-          currentHistoryRows.length
+          rows.length
         ) {
 
           themeTrendVisiblePoints =
-            currentHistoryRows.length;
+            rows.length;
 
+          stopThemeTrendAnimation();
+        } else if (stops.includes(themeTrendVisiblePoints)) {
           stopThemeTrendAnimation();
         }
 
@@ -9023,6 +9091,70 @@ function startThemeTrendAnimation(
     );
 }
 
+
+// v3.14: optional news feed; exact theme/date matching prevents future spoilers.
+let ffThemeEvents = [];
+async function loadThemeEvents() {
+  try {
+    const url = new URL(seasonConfig[2026].historyUrl);
+    url.searchParams.set("gid", "3142026");
+    const rows = await loadCsv(url.toString());
+    if (rows.length && !("Theme" in rows[0] && "StopDate" in rows[0])) throw new Error("Ugyldig ThemeEvents CSV");
+    ffThemeEvents = rows;
+  } catch (error) { console.warn("ThemeEvents ikke tilgjengelig", error); }
+}
+function ffEventEscape(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function ffEventNews(theme, date) {
+  if (activeSeasonYear !== 2026 || themeTrendPeriod === "month" || !document.getElementById("themeTrendDrama")?.checked) return "";
+  const stop = parseCompetitionDate(date);
+  if (!stop) return "";
+  const matches = ffThemeEvents.filter(r => {
+    const d = parseCompetitionDate(r.StopDate), event = parseCompetitionDate(r.EventDate);
+    return String(r.Theme || "").trim() === theme && d && +d === +stop && event && +event <= +stop && String(r.Description || "").trim();
+  });
+  return matches.map(r => {
+    let source = ffEventEscape(r.Source || "Kilde");
+    try { const url = new URL(r.URL); if (url.protocol === "https:" || url.protocol === "http:") source = `<a href="${ffEventEscape(url.href)}" target="_blank" rel="noopener noreferrer">${source}</a>`; } catch (_) {}
+    return `<article class="ff-sim-news"><h4>📰 Hva skjedde?</h4><strong>${ffEventEscape(r.Headline)}</strong><p>${ffEventEscape(r.Description)}</p><small>${source} · ${ffEventEscape(r.EventDate)}${r.Status === "Kontekst" ? " · Markedskontekst" : ""}</small></article>`;
+  }).join("");
+}
+
+// v3.13: reveal only the currently visible result; equal distances share ranks.
+function renderThemeSimulationResult(box, themeRow, rows, visibleCount) {
+  const points = themeHistoryPoints(themeRow, rows);
+  const point = points[Math.min(visibleCount, points.length)-1];
+  if (!point || !Number.isFinite(point.change)) {
+    box.textContent = "Ingen gyldig fasit på dette tidspunktet.";
+    return;
+  }
+  const ranking = currentParticipants.map(person => {
+    const prediction = themeRow.personResults[person]?.prediction;
+    return {person, prediction, distance: Math.abs(prediction-point.change)};
+  }).filter(r => Number.isFinite(r.prediction) && Number.isFinite(r.distance))
+    .sort((a,b)=>a.distance-b.distance);
+  const epsilon = 1e-10;
+  ranking.forEach((r,i)=>{r.rank=i && Math.abs(r.distance-ranking[i-1].distance)<epsilon ? ranking[i-1].rank : i+1;});
+  const finished = visibleCount >= points.length;
+  const finalSeason = allSeasonData[activeSeasonYear]?.status === "Final";
+  const heading = finished ? (finalSeason ? "🏆 Temapall" : "🏆 Foreløpig temapall") : "⏸ Foreløpig temaleder";
+  const shown = ranking.filter(r=>r.rank <= (finished ? 3 : 1));
+  const medals = ["🥇","🥈","🥉"];
+  const news = finished ? "" : ffEventNews(themeRow.theme, point.date);
+  box.innerHTML = `<div class="ff-sim-result">
+    <div class="ff-sim-heading">${heading} · ${themeRow.theme}</div>
+    <div class="ff-sim-date">${point.date} · Fasit: <strong>${formatPercent(point.change)}</strong></div>
+    ${news ? '<div class="ff-sim-stop-layout">' : ""}<div class="ff-sim-grid">${shown.map(r=>`<div class="ff-sim-person ff-sim-rank-${r.rank}">
+      ${finished ? `<div class="ff-sim-medal">${medals[r.rank-1]} ${r.rank}. plass</div>` : ""}
+      ${avatarHtml(r.person,"avatar-lg")}
+      <strong>${r.person}</strong>
+      <span>Estimat: ${formatPercent(r.prediction)}</span>
+      <span><strong>${formatNumber(r.distance*100)}</strong> prosentpoeng unna</span>
+    </div>`).join("")}</div>${news ? news + "</div>" : ""}
+    ${finished ? "" : '<div class="ff-sim-date">Trykk Fortsett for å avsløre videre utvikling.</div>'}
+  </div>`;
+}
 
 function renderThemeTrendAnalysis(
   themes
@@ -9107,6 +9239,12 @@ function renderThemeTrendAnalysis(
     return;
   }
 
+
+  if (themeTrendSimulationMode && themes.length === 1 &&
+      !themeTrendIsPlaying && themeTrendVisiblePoints > 0) {
+    renderThemeSimulationResult(box, themes[0], analysisRows, themeTrendVisiblePoints);
+    return;
+  }
 
   if (
     themes.length === 1 &&
@@ -9456,6 +9594,9 @@ function renderThemeTrendChart() {
   }
 
 
+  const dramaLabel = document.getElementById("themeTrendDramaLabel");
+  if (dramaLabel) dramaLabel.style.display = themeTrendSimulationMode && themes.length === 1 ? "inline-flex" : "none";
+
   const selectionInfo =
     document.getElementById(
       "themeTrendSelectionInfo"
@@ -9709,8 +9850,8 @@ function renderThemeTrendChart() {
             },
 
             y: {
-              min: fixedTrendYMin,
-              max: fixedTrendYMax,
+              min: document.body.classList.contains("ff-meeting") ? undefined : fixedTrendYMin,
+              max: document.body.classList.contains("ff-meeting") ? undefined : fixedTrendYMax,
               title: {
                 display: true,
                 text:
@@ -9805,7 +9946,7 @@ function updateThemeTrendPlaybackButtons() {
             themeTrendVisiblePoints !== null &&
             themeTrendVisiblePoints > 0 &&
             themeTrendVisiblePoints <
-              currentHistoryRows.length
+              themeTrendHistoryRows().length
               ? "▶ Fortsett"
               : "▶ Spill av utvikling"
           );
@@ -10491,6 +10632,9 @@ function showThemeResults(
           <option value="normal" selected>Normal</option>
           <option value="fast">Rask</option>
         </select>
+        <label id="themeTrendDramaLabel" class="small" style="display:none;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" id="themeTrendDrama"> Dramatisk simulering
+        </label>
 
       </div>
 
@@ -10593,6 +10737,7 @@ function showThemeResults(
       );
     }
 
+    renderTrendFilterButtons();
     renderThemeTrendChart();
   }
 
@@ -10647,6 +10792,13 @@ function showThemeResults(
       };
   }
 
+
+  const drama = document.getElementById("themeTrendDrama");
+  if (drama) drama.onchange = () => {
+    stopThemeTrendAnimation();
+    themeTrendVisiblePoints = 0;
+    renderThemeTrendChart();
+  };
 
   const restart =
     document.getElementById(
@@ -13714,7 +13866,7 @@ async function loadData() {
 
   try {
 
-    await loadAllSeasonData();
+    await Promise.all([loadAllSeasonData(), loadThemeEvents()]);
 
     console.log(
       "Sesonger lastet:",
@@ -14047,6 +14199,20 @@ async function loadData() {
     if (checks >= 20) clearInterval(timer);
   }, 500);
 })();
+
+
+let amIndex=0, amThemes=[], amMoved=null, amMarker=null, amPreviousYear=2026;
+function amEsc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function ffMeetingStart(){if(document.body.classList.contains("ff-auth-locked")||!allSeasonData[2026]){alert("Vent til FF2026 er lastet.");return;} amPreviousYear=activeSeasonYear;if(activeSeasonYear!==2026)activateSeason(2026);stopThemeTrendAnimation();amThemes=currentThemeResults.slice();amIndex=0;document.body.classList.add("ff-meeting");document.getElementById("ffMeeting").hidden=false;ffMeetingRender();}
+function ffMeetingRestore(){if(amMoved&&amMarker){stopThemeTrendAnimation();amMarker.replaceWith(amMoved);amMoved.classList.remove("am-sim");amMoved=null;amMarker=null;}}
+function ffMeetingExit(){ffMeetingRestore();document.body.classList.remove("ff-meeting");document.getElementById("ffMeeting").hidden=true;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});activateSeason(amPreviousYear);window.scrollTo(0,0);}
+function ffMeetingFull(){const p=document.fullscreenElement?document.exitFullscreen():document.getElementById("ffMeeting").requestFullscreen?.();if(p)p.catch(()=>alert("Fullskjerm er ikke tilgjengelig her. Åpne gjerne GitHub-siden direkte."));}
+function ffMeetingGo(delta){if(amIndex+delta<0||amIndex+delta>2*amThemes.length+3)return;amIndex+=delta;ffMeetingRender();}
+function amPrediction(t,p){return t.personResults[p]?.prediction;}
+function amAxis(t){const a=currentParticipants.map(p=>({p,v:amPrediction(t,p)*100})).filter(x=>Number.isFinite(x.v)).sort((a,b)=>a.v-b.v);const lo=Math.min(0,...a.map(x=>x.v)),hi=Math.max(0,...a.map(x=>x.v)),pad=Math.max(1,(hi-lo)*.12),min=lo-pad,max=hi+pad;const pos=v=>100*(v-min)/(max-min);const lanes=[];let html='<div class="am-scroll"><div class="am-axis"><div class="am-axis-line"></div>';for(let i=0;i<=5;i++){let v=min+(max-min)*i/5;html+=`<span class="am-tick" style="left:${pos(v)}%">${v.toFixed(1)} %</span>`;}for(const x of a){let lane=lanes.findIndex(last=>pos(x.v)-last>=15);if(lane<0)lane=lanes.length;lanes[lane]=pos(x.v);let bottom=58+lane*76;html+=`<div class="am-stem" style="left:${pos(x.v)}%;height:${bottom-40}px"></div><div class="am-pin" style="left:${pos(x.v)}%;bottom:${bottom}px">${avatarHtml(x.p,"avatar-lg")}<strong>${amEsc(x.p)}</strong><span class="am-value">${formatPercent(x.v/100)}</span></div>`;}return html.replace('class="am-axis"',`class="am-axis" style="height:${Math.max(370,140+lanes.length*76)}px"`)+`</div></div><p class="am-sub">${a.filter(x=>x.v>0).length} bull · ${a.filter(x=>x.v<0).length} bear · ${a.filter(x=>x.v===0).length} nøytrale</p>`;}
+function amMatrix(sign){return `<div class="am-scroll"><table class="am-table"><thead><tr><th>Tema</th>${currentParticipants.map(p=>`<th>${avatarHtml(p,"avatar-sm")}<br>${amEsc(p)}</th>`).join("")}</tr></thead><tbody>${amThemes.map(t=>`<tr><th>${amEsc(t.theme)}</th>${currentParticipants.map(p=>{const v=amPrediction(t,p),vals=amThemes.map(x=>amPrediction(x,p)).filter(Number.isFinite);let cls="",label=Number.isFinite(v)?formatPercent(v):"–";if(Number.isFinite(v)){if(sign){cls=v>0?"am-bull":v<0?"am-bear":"am-flat";label=v>0?"LONG":v<0?"SHORT":"NØYTRAL";}else if(Math.max(...vals)!==Math.min(...vals)){cls=v===Math.max(...vals)?"am-bull":v===Math.min(...vals)?"am-bear":"";}}return `<td class="${cls}">${label}</td>`;}).join("")}</tr>`).join("")}</tbody></table></div>`;}
+function ffMeetingRender(){ffMeetingRestore();const n=amThemes.length,c=document.getElementById("amContent"),last=2*n+3;document.getElementById("amCount").textContent=`${amIndex+1} / ${last+1}`;document.getElementById("amPrev").disabled=amIndex===0;document.getElementById("amNext").disabled=amIndex===last;window.scrollTo(0,0);if(amIndex===0){c.innerHTML=`<div class="am-cover"><img src="assets/logo.jpg" alt="FF"><p>ÅRSMØTE · 2027</p><h1>Championship 2026</h1><p>${currentParticipants.length} deltakere · ${n} temaer · én vinner</p><svg viewBox="0 0 600 90" style="width:min(100%,600px)"><path d="M0 75 L75 62 120 70 180 38 230 52 300 18 360 40 410 25 470 50 530 12 600 5" fill="none" stroke="#e8c879" stroke-width="3"/></svg><p><button onclick="ffMeetingGo(1)">Start presentasjonen →</button></p></div>`;return;}if(amIndex<=n){const t=amThemes[amIndex-1];c.innerHTML=`<h2>${amEsc(t.theme)}</h2><p class="am-sub">Forventningene til 2026 · ${amIndex} av ${n}</p>${amAxis(t)}`;return;}if(amIndex===n+1||amIndex===n+2){const sign=amIndex===n+2;c.innerHTML=`<h2>${sign?"Bull & Bear":"Alle estimater"}</h2><p class="am-sub">${sign?"Positivt = long · negativt = short · null = nøytral":"Grønt = deltakerens høyeste estimat · rødt = laveste"}</p>${amMatrix(sign)}`;return;}if(amIndex===last){c.innerHTML='<div class="am-cover"><h1>Temakåringene er gjennomført</h1><p>Den store sammenlagtfinalen kommer i v3.16.</p></div>';return;}const t=amThemes[amIndex-n-3];c.innerHTML=`<h2>${amEsc(t.theme)}</h2><p class="am-sub">Temakåring · ${amIndex-n-2} av ${n}</p><div id="amSimHost"></div>`;const el=document.getElementById("themeTrendChart")?.closest(".theme-subsection");if(!el){c.append("Simuleringen er ikke tilgjengelig.");return;}amMarker=document.createComment("meeting simulation location");el.before(amMarker);amMoved=el;el.classList.add("am-sim");document.getElementById("amSimHost").append(el);stopThemeTrendAnimation();selectedTrendThemes=new Set([t.theme]);themeTrendPeriod="total";themeTrendSimulationMode=true;themeTrendVisiblePoints=0;document.getElementById("themeTrendDrama").checked=true;renderThemeTrendChart();}
+document.addEventListener("keydown",e=>{if(!document.body.classList.contains("ff-meeting")||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.key==="ArrowRight")ffMeetingGo(1);if(e.key==="ArrowLeft")ffMeetingGo(-1);});
 
 initializeTheme();
 loadData();
